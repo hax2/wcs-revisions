@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Compare 11 revisions to Whose Words Are Reachable? Read the original and revised passages side by side.">
+  <title>Whose Words Are Reachable? · WCS Matrix</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="revisions.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="./" class="brand"><img src="icon.svg" width="30" height="30" alt="">WCS Matrix</a>
+      <span class="crumb">Paper revisions</span>
+      <div class="tools">
+        <a class="repo" href="https://github.com/hax2/wcs-revisions" target="_blank" rel="noopener" aria-label="View repository on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.42c.58.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-2.5 7.5-2 2A4.95 4.95 0 0 1 3.5 11.5l3-3a5 5 0 0 1 6.7-.3m-1.7-.7 2-2a4.95 4.95 0 0 1 7 7l-3 3a5 5 0 0 1-6.7.3"/></svg><span aria-live="polite">Copy link</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mast">
+    <div class="wrap paper">
+      <canvas id="matrix" aria-hidden="true"></canvas>
+      <h1>Whose Words Are Reachable?</h1>
+      <p>How Small Language Models Score Words in Human and LLM Writing</p>
+    </div>
+  </div>
+  <main class="wrap workspace">
+    <aside>
+      <h2>Changes <span id="total"></span></h2>
+      <nav id="index" aria-label="Manuscript changes"></nav>
+      <label class="picker">Choose a change<select id="choose"></select></label>
+    </aside>
+    <article aria-labelledby="heading">
+      <div class="toolbar">
+        <div class="position"><span id="section"></span><span id="counter"></span></div>
+        <div class="step">
+          <button id="prev" aria-label="Previous change" title="Previous change (left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button id="next" aria-label="Next change" title="Next change (right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <h2 id="heading" aria-live="polite"></h2>
+      <p id="note"></p>
+      <div class="options">
+        <div class="views" role="group" aria-label="Reading layout">
+          <button id="split" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M10 3v14"/></svg>Side by side</button>
+          <button id="stack" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 10h16"/></svg>Stacked</button>
+        </div>
+        <label class="toggle"><input id="highlight" type="checkbox" checked><span class="switch"></span>Key highlights</label>
+      </div>
+      <div id="spread">
+        <section class="page before">
+          <div class="page-head"><span class="symbol" aria-hidden="true">−</span><h3>Original</h3><span class="page-no"></span></div>
+          <div class="passage"></div>
+        </section>
+        <section class="page after">
+          <div class="page-head"><span class="symbol" aria-hidden="true">+</span><h3>Revised</h3><span class="page-no"></span></div>
+          <div class="passage"></div>
+        </section>
+      </div>
+      <div id="detail"></div>
+      <div class="end"><span id="source"></span><button id="continue"></button></div>
+    </article>
+    <noscript>Enable JavaScript to compare the changes.</noscript>
+  </main>
+</body>
+</html>
